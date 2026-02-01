@@ -58,11 +58,22 @@ export default function Home() {
   const handleGenerateWorkout = async () => {
     setIsGenerating(true);
     try {
-      const workout = await generateWorkout({ request: undefined });
-      if (workout && !workout.error) {
+      const result = await generateWorkout({ request: undefined });
+      const workout = result as {
+        error?: string;
+        exercises?: Array<{
+          name: string;
+          muscleGroups: string[];
+          targetSets: number;
+          targetReps: string;
+          suggestedWeight?: number;
+        }>;
+        notes?: string;
+      };
+      if (workout && !workout.error && workout.exercises) {
         // Start the workout
         await startWorkout({
-          exercises: workout.exercises.map((e: any) => ({
+          exercises: workout.exercises.map((e) => ({
             name: e.name,
             muscleGroups: e.muscleGroups,
             targetSets: e.targetSets,

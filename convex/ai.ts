@@ -24,7 +24,7 @@ export const chat = action({
     
     const messages: OpenAI.ChatCompletionMessageParam[] = [
       { role: "system", content: systemPrompt },
-      ...chatHistory.map((m) => ({
+      ...chatHistory.map((m: { role: string; content: string }) => ({
         role: m.role as "user" | "assistant",
         content: m.content,
       })),
@@ -55,7 +55,7 @@ export const generateWorkout = action({
   args: {
     request: v.optional(v.string()), // "push day", "quick 20 min", "hotel gym"
   },
-  handler: async (ctx, args) => {
+  handler: async (ctx, args): Promise<Record<string, unknown>> => {
     const [user, equipment, recentWorkouts, muscleHistory] = await Promise.all([
       ctx.runQuery(api.user.get),
       ctx.runQuery(api.equipment.listAvailable),

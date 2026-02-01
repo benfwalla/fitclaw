@@ -22,8 +22,8 @@ export default function Home() {
   const equipment = useQuery(api.equipment.list);
   const recentWorkouts = useQuery(api.workouts.list, { limit: 5 });
   
-  const chatAction = useAction(api.ai.chat);
-  const generateWorkout = useAction(api.ai.generateWorkout);
+  const chatAction = useAction(api.workoutAi.chat);
+  const generateWorkout = useAction(api.workoutAi.generateWorkout);
   const startWorkout = useMutation(api.workouts.startWorkout);
 
   const [message, setMessage] = useState("");
